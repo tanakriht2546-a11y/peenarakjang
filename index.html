@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy New Year 2026 🎇</title>
+    <style>
+        :root {
+            --ig-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            --soft-bg: #f1c7c7;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--soft-bg);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        /* --- ปุ่มเด้งๆ Animation --- */
+        button {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            outline: none;
+        }
+        button:active { transform: scale(0.9); }
+
+        /* ซองจดหมายเต้นตุบๆ */
+        .envelope {
+            width: 150px;
+            height: 100px;
+            background: #d32f2f;
+            position: relative;
+            margin: 0 auto 20px;
+            border-radius: 0 0 10px 10px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            animation: heartbeat 1.5s infinite;
+        }
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: -70px; left: 0;
+            border-left: 75px solid transparent;
+            border-right: 75px solid transparent;
+            border-bottom: 70px solid #f44336;
+        }
+        .envelope-wrapper { text-align: center; transition: 0.5s; }
+        .envelope-wrapper h2 { color: #d32f2f; font-size: 20px; }
+
+        .story-card {
+            width: 90%;
+            max-width: 380px;
+            height: 80vh;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            position: absolute;
+            transform: translateY(100vh);
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .story-card.active { transform: translateY(0); }
+
+        .story-header {
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: left;
+        }
+        .profile-img {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            border: 2px solid #e1306c;
+            padding: 2px;
+        }
+        .user-info b { font-size: 14px; }
+
+        .main-content {
+    flex: 1;
+    background: var(--ig-gradient);
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* เปลี่ยนจาก center เป็น flex-start ถ้าข้อความยาวมาก */
+    align-items: center;
+    color: white;
+    padding: 20px;
+    position: relative;
+    overflow-y: auto; /* เพิ่มบรรทัดนี้เพื่อให้เลื่อนดูได้ทั้งหน้า */
+}
+
+        .main-img {
+            width: 150px; height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            margin-bottom: 20px;
+            object-fit: cover;
+        }
+
+        .poll-box {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    width: 80%;
+    color: black;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    /* เพิ่ม 2 บรรทัดนี้ครับ */
+    max-height: 60vh; /* จำกัดความสูงไม่ให้เกิน 60% ของหน้าจอ */
+    overflow-y: auto; /* ถ้าข้อความยาวกว่านั้น ให้เลื่อนขึ้นลงได้ */
+}
+
+        .poll-btns {
+            display: flex;
+            margin-top: 15px;
+            gap: 10px;
+            position: relative;
+            height: 50px;
+        }
+
+        .poll-btns button {
+            flex: 1;
+            height: 45px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            font-weight: bold;
+        }
+
+        #yesBtn { background: #0095f6; color: white; border: none; }
+        #yesBtn:hover { transform: scale(1.05); }
+
+        #noBtn { background: #fff; color: #333; position: absolute; right: 0; width: 48%; transition: 0.1s; }
+
+        .hidden { display: none !important; }
+
+        /* ปุ่มเพลงวิบวับ */
+        .music-btn {
+            animation: shine 2s infinite;
+            background: linear-gradient(90deg, #ff0000, #ff5f5f, #ff0000);
+            background-size: 200% auto;
+            width: 100%; color: white; border: none; border-radius: 10px; 
+            height: 45px; font-weight: bold; display: flex; 
+            align-items: center; justify-content: center; gap: 8px;
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+
+        .floating-pic {
+            position: fixed;
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            z-index: 1000;
+            pointer-events: none;
+            animation: floatUp 3s forwards;
+            border: 2px solid white;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="envelope-wrapper" id="startLayer">
+        <div class="envelope" onclick="openEnvelope()"></div>
+        <h2>สวัสครับบบหมาเด็กมีไรจะบอก💌</h2>
+        <p style="color: #999;">(จิ้มซองจดหมายเพื่อเปิด)</p>
+    </div>
+
+    <div class="story-card" id="storyCard">
+        <div class="story-header">
+            <img class="profile-img" src="https://i.ibb.co/1JJsFKsM/093d.jpg">
+            <div class="user-info">
+                <b>คอลเซ็นเตอร์</b><br>
+                <small style="color: #999;">preyy._.bxyy</small>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <img class="main-img" id="mainPic" src="https://i.ibb.co/Rk9TC9Dc/9f-d8b01778c406.jpg">
+            <div class="poll-box">
+                <p style="margin: 0; font-weight: bold;">Happy New Year 2026 🎉</p>
+                <p style="font-size: 14px; color: #666;">เลือกอันนึ่งสิคั้บบบบ</p>
+                <div class="poll-btns">
+                    <button id="yesBtn">1</button>
+                    <button id="noBtn">2</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const startLayer = document.getElementById('startLayer');
+        const storyCard = document.getElementById('storyCard');
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+
+        function openEnvelope() {
+            startLayer.classList.add('hidden');
+            storyCard.classList.add('active');
+        }
+
+        function moveNo() {
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+            noBtn.style.width = '100px';
+        }
+
+        noBtn.onmouseover = moveNo;
+        noBtn.ontouchstart = (e) => { e.preventDefault(); moveNo(); };
+
+        yesBtn.onclick = () => {
+            const successText = "<h3>happy new year นะครับบบคนน่ารักกก❤️</h3>" + 
+                                "<p style='font-size:14px; color:#666;'>พี่เก่งที่สุดในโลกเลยนะรู้มั้ยขนาดโลกไม้ใจดีกับพี่นะเนี่ย ปีหน้าไม่ว่าพี่จะเจออะไรผมขอให้พี่มีความสุขมากๆยิ้มได้ในทุกๆวันนะคั้บบบเเล้วก็ถ้าเป็นไปได้ผมขอเข้าไปเป็นของขวัญปีไหม่ให้พี่ได้มั้ยคั้บเเต่ว่ามีข้อเเม้ว่าพี่ต้องมาเป็นคนเก่งของผมเเค่คนเดียวนะครัับอิอิ ><</p>" +
+                                "<br>" +
+                                "<a href='https://www.youtube.com/watch?v=U5hy6SF0DnQ' target='_blank' style='text-decoration:none;'>" +
+                                "<button class='music-btn'>" +
+                                "🎵 กดตรงนี้สิ" +
+                                "</button></a>";
+
+            document.querySelector('.poll-box').innerHTML = successText;
+            noBtn.classList.add('hidden');
+            
+            for(let i=0; i<30; i++) {
+                setTimeout(createFloatingPic, i * 100);
+            }
+        };
+
+        function createFloatingPic() {
+            const img = document.createElement('img');
+            img.src = 'https://i.postimg.cc/YqsSwC9Y/646c296db0a32445c92245e60a7fc38e.jpg';
+            img.classList.add('floating-pic');
+            img.style.left = Math.random() * 100 + 'vw';
+            img.style.top = '100vh';
+            img.style.animationDuration = (2 + Math.random() * 2) + 's';
+            document.body.appendChild(img);
+            setTimeout(() => img.remove(), 4000);
+        }
+    </script>
+</body>
+</html>
